@@ -31,8 +31,12 @@ export component SettingsPage inherits Page {
         }
 
         ComboBox {
-            // This list needs to be kept in sync with the backend
-            model: [@tr("English"), @tr("German")];
+            // Keep the list of languages in these files in sync:
+            //   - src/state/mod.rs
+            //   - ui/pages/settings_page.slint
+            //   - hack/update-translations.sh
+            // Run "make update-translations" after updating both.
+            model: [@tr("English"), @tr("German"), @tr("Italian")];
             current-index <=> GlobalState.selected-language;
         }
     }

@@ -14,7 +14,12 @@ echo "Extracting translations"
 # shellcheck disable=SC2038
 find ui/ -name \*.slint | xargs slint-tr-extractor -o "${pot_file}"
 
-for lang in "en" "de"; do
+# Keep the list of languages in these files in sync:
+#   - src/state/mod.rs
+#   - ui/pages/settings_page.slint
+#   - hack/update-translations.sh
+# Run "make update-translations" after updating both.
+for lang in "en" "de" "it"; do
     echo "Updating ${lang} translations"
     msgmerge -U --lang="${lang}" "${translations_dir}/${lang}/LC_MESSAGES/${app_name}.po" "${pot_file}"
     rm -f "${translations_dir}/${lang}/LC_MESSAGES/${app_name}.po~"

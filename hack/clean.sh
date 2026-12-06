@@ -5,7 +5,7 @@ set -e
 base_dir="$(dirname "${BASH_SOURCE[0]}" | xargs realpath | xargs dirname)"
 
 folders=("target" "dist" "tmp" "x86_64" "aarch64" "bin")
-files=()
+files=("translations/turbo-clicker.pot")
 
 for folder in "${folders[@]}"; do
     if ! [ -e "${base_dir}/${folder}" ]; then
