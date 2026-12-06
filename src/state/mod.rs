@@ -11,8 +11,13 @@ use std::path::Path;
 pub const XDG_STATE_HOME_DIR: &str = "io.github.heathcliff26.turbo-clicker";
 pub const XDG_STATE_HOME: &str = "XDG_STATE_HOME";
 pub const XDG_STATE_HOME_DEFAULT: &str = ".local/state";
-// This list needs to be kept in sync with the frontend
-const LANGUAGES: &[&str] = &["en", "de"];
+
+// Keep the list of languages in these files in sync:
+//   - src/state/mod.rs
+//   - ui/pages/settings_page.slint
+//   - hack/update-translations.sh
+// Run "make update-translations" after updating both.
+const LANGUAGES: &[&str] = &["en", "de", "it"];
 
 #[cfg(test)]
 mod test;

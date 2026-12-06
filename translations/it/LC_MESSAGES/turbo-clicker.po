@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
-"POT-Creation-Date: 2026-11-20 13:51+0000\n"
+"POT-Creation-Date: 2026-12-06 13:00+0000\n"
 "PO-Revision-Date: 2026-10-06 11:34+0100\n"
 "Last-Translator: Albano Battistella\n"
 "Language-Team: Italian\n"
@@ -102,17 +102,23 @@ msgctxt "SettingsPage"
 msgid "Select Language:"
 msgstr "Seleziona lingua:"
 
-#. This list needs to be kept in sync with the backend
-#: ui/pages/settings_page.slint:35
+#. Run "make update-translations" after updating both.
+#: ui/pages/settings_page.slint:39
 msgctxt "SettingsPage"
 msgid "English"
 msgstr "Inglese"
 
-#. This list needs to be kept in sync with the backend
-#: ui/pages/settings_page.slint:35
+#. Run "make update-translations" after updating both.
+#: ui/pages/settings_page.slint:39
 msgctxt "SettingsPage"
 msgid "German"
 msgstr "Tedesco"
+
+#. Run "make update-translations" after updating both.
+#: ui/pages/settings_page.slint:39
+msgctxt "SettingsPage"
+msgid "Italian"
+msgstr "Italiano"
 
 #: ui/app-window.slint:25
 msgctxt "AppWindow"
