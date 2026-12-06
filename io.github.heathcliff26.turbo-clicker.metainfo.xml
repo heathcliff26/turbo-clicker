@@ -33,6 +33,18 @@
     <color type="primary" scheme_preference="dark">#141414</color>
   </branding>
   <releases>
+    <release type="stable" version="v0.6.1" date="2026-12-06T00:00:00Z">
+      <description>
+        <p>This release adds the following features:</p>
+        <ul>
+          <li>Add Italian translations for the application</li>
+          <li>⚙️ Miscellaneous Tasks:</li>
+          <li>Synced file(s) with heathcliff26/ci</li>
+          <li>*(builder)* Update image rust-qt-builder to v202612060703</li>
+          <li>*(translations)* Integrate italien in backend</li>
+        </ul>
+      </description>
+    </release>
     <release type="stable" version="v0.6.0" date="2026-11-21T00:00:00Z">
       <description>
         <p>This release adds the following features:</p>
@@ -48,6 +60,7 @@
           <li>⚙️ Miscellaneous Tasks:</li>
           <li>*(builder)* Update image rust-qt-builder to v202611121610</li>
           <li>*(builder)* Update image rust-qt-builder to v202611200611</li>
+          <li>*(release)* Bump crate version to v0.6.0</li>
         </ul>
       </description>
     </release>

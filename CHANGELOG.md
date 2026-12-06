@@ -1,5 +1,17 @@
 # Changelog
 
+Version v0.6.1
+--------------------
+Released: 2026-12-06
+
+🚀 Features:
+- Add Italian translations for the application
+
+⚙️ Miscellaneous Tasks:
+- Synced file(s) with heathcliff26/ci
+- *(builder)* Update image rust-qt-builder to v202612060703
+- *(translations)* Integrate italien in backend
+
 Version v0.6.0
 --------------------
 Released: 2026-11-21
@@ -19,6 +31,7 @@ Released: 2026-11-21
 ⚙️ Miscellaneous Tasks:
 - *(builder)* Update image rust-qt-builder to v202611121610
 - *(builder)* Update image rust-qt-builder to v202611200611
+- *(release)* Bump crate version to v0.6.0
 
 Version v0.5.0
 --------------------
