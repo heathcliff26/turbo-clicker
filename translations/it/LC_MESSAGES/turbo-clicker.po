@@ -1,0 +1,145 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"POT-Creation-Date: 2026-11-20 13:51+0000\n"
+"PO-Revision-Date: 2026-10-06 11:34+0100\n"
+"Last-Translator: Albano Battistella\n"
+"Language-Team: Italian\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ui/pages/about_page.slint:6
+msgctxt "AboutPage"
+msgid "About"
+msgstr "Informazioni"
+
+#: ui/pages/about_page.slint:15
+msgctxt "AboutPage"
+msgid "Version: v{}"
+msgstr "Versione: v{}"
+
+#: ui/pages/about_page.slint:20
+msgctxt "AboutPage"
+msgid "Commit: {}"
+msgstr "Commit: {}"
+
+#: ui/pages/counter_page.slint:5
+msgctxt "CounterPage"
+msgid "Click Counter"
+msgstr "Contatore di clic"
+
+#: ui/pages/counter_page.slint:10
+msgctxt "CounterPage"
+msgid "Counter: {}"
+msgstr "Contatore: {}"
+
+#: ui/pages/counter_page.slint:14
+msgctxt "CounterPage"
+msgid "Click Me"
+msgstr "Cliccami"
+
+#: ui/pages/counter_page.slint:21
+msgctxt "CounterPage"
+msgid "Reset Counter"
+msgstr "Azzera contatore"
+
+#: ui/pages/main_page.slint:26
+msgctxt "MainPage"
+msgid "App"
+msgstr "App"
+
+#: ui/pages/main_page.slint:30
+msgctxt "MainPage"
+msgid "Delay between clicks (ms):"
+msgstr "Intervallo tra i clic (ms):"
+
+#: ui/pages/main_page.slint:59
+msgctxt "MainPage"
+msgid "Auto-click Duration (s): "
+msgstr "Durata del clic automatico (s): "
+
+#: ui/pages/main_page.slint:67
+msgctxt "MainPage"
+msgid "Auto-click start delay (s): "
+msgstr "Ritardo di avvio del clic automatico (s): "
+
+#: ui/pages/main_page.slint:78
+msgctxt "MainPage"
+msgid "Start Auto-click"
+msgstr "Avvia clic automatico"
+
+#: ui/pages/settings_page.slint:6
+msgctxt "SettingsPage"
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: ui/pages/settings_page.slint:11
+msgctxt "SettingsPage"
+msgid "Dark Mode"
+msgstr "Modalità scura"
+
+#: ui/pages/settings_page.slint:15
+msgctxt "SettingsPage"
+msgid "Start minimized"
+msgstr "Avvia ridotto a icona"
+
+#: ui/pages/settings_page.slint:19
+msgctxt "SettingsPage"
+msgid "Autostart"
+msgstr "Avvio automatico"
+
+#: ui/pages/settings_page.slint:23
+msgctxt "SettingsPage"
+msgid "Configure Hotkey"
+msgstr "Configura scorciatoia"
+
+#: ui/pages/settings_page.slint:30
+msgctxt "SettingsPage"
+msgid "Select Language:"
+msgstr "Seleziona lingua:"
+
+#. This list needs to be kept in sync with the backend
+#: ui/pages/settings_page.slint:35
+msgctxt "SettingsPage"
+msgid "English"
+msgstr "Inglese"
+
+#. This list needs to be kept in sync with the backend
+#: ui/pages/settings_page.slint:35
+msgctxt "SettingsPage"
+msgid "German"
+msgstr "Tedesco"
+
+#: ui/app-window.slint:25
+msgctxt "AppWindow"
+msgid "App"
+msgstr "App"
+
+#: ui/app-window.slint:25
+msgctxt "AppWindow"
+msgid "Click Counter"
+msgstr "Contatore di clic"
+
+#: ui/app-window.slint:25
+msgctxt "AppWindow"
+msgid "Settings"
+msgstr "Impostazioni"
+
+#: ui/app-window.slint:25
+msgctxt "AppWindow"
+msgid "About"
+msgstr "Informazioni"
+
+#: ui/tray.slint:14
+msgctxt "TrayIcon"
+msgid "Quit"
+msgstr "Esci"
+
+#: ui/global_state.slint:22
+msgctxt "GlobalState"
+msgid "unknown"
+msgstr "sconosciuto"
