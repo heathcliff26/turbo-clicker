@@ -1,5 +1,12 @@
 # Changelog
 
+Version v0.6.2
+--------------------
+Released: 2026-12-12
+
+⚙️ Miscellaneous Tasks:
+- *(builder)* Update image rust-qt-builder to v202612110548
+
 Version v0.6.1
 --------------------
 Released: 2026-12-06
@@ -11,6 +18,7 @@ Released: 2026-12-06
 - Synced file(s) with heathcliff26/ci
 - *(builder)* Update image rust-qt-builder to v202612060703
 - *(translations)* Integrate italien in backend
+- *(release)* Bump crate version to v0.6.1
 
 Version v0.6.0
 --------------------
