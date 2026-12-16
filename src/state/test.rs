@@ -1,8 +1,6 @@
 use super::*;
 use serial_test::serial;
 
-const HOME: &str = "HOME";
-
 #[test]
 fn state_from_app() {
     let expected_state = State {

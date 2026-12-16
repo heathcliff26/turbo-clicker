@@ -86,7 +86,19 @@ impl Instance {
                         match stream.try_read(&mut buf) {
                             Ok(0) => break,
                             Ok(n) => {
-                                callback(&String::from_utf8_lossy(&buf[..n]));
+                                let msg = String::from_utf8_lossy(&buf[..n]);
+                                if msg == "ping" {
+                                    if let Err(e) = stream.writable().await {
+                                        eprintln!(
+                                            "Failed to respond to ping, stream is not writable: {e}"
+                                        )
+                                    }
+                                    if let Err(e) = stream.try_write("pong".as_bytes()) {
+                                        eprintln!("Failed to respond to ping: {e}")
+                                    }
+                                } else {
+                                    callback(&msg);
+                                }
                             }
                             Err(ref e) if e.kind() == ErrorKind::WouldBlock => {
                                 continue;

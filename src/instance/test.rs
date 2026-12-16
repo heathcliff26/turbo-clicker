@@ -120,3 +120,39 @@ async fn test_listen_send() {
         env::remove_var(XDG_RUNTIME_DIR);
     }
 }
+
+#[tokio::test]
+#[serial]
+async fn test_listen_ping_pong() {
+    let tmp_dir = tempfile::tempdir().expect("Should create temporary directory");
+    unsafe {
+        env::set_var(XDG_RUNTIME_DIR, tmp_dir.path());
+    }
+
+    let called = Arc::new(AtomicBool::new(false));
+
+    let mut primary = Instance::init("test").expect("Should create primary");
+    let secondary = Instance::init("test").expect("Should create secondary");
+    assert!(primary.is_primary(), "First instance should be primary");
+    assert!(
+        !secondary.is_primary(),
+        "Second instance should be secondary"
+    );
+
+    let called_clone = called.clone();
+    primary.listen(move |_| {
+        let called = called_clone.clone();
+        called.store(true, Ordering::SeqCst);
+    });
+
+    secondary
+        .send("ping")
+        .await
+        .expect("Should send message to primary");
+
+    assert!(!called.load(Ordering::SeqCst), "Should not call callback");
+
+    unsafe {
+        env::remove_var(XDG_RUNTIME_DIR);
+    }
+}
