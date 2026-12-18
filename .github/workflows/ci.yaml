@@ -9,8 +9,8 @@ on:
     paths:
       - "Cargo.toml"
       - "Cargo.lock"
-      - "src/*"
-      - "ui/*"
+      - "**.rs"
+      - "**.slint"
       - "packages/*"
       - "hack/containerized"
   pull_request:
@@ -18,8 +18,8 @@ on:
     paths:
       - "Cargo.toml"
       - "Cargo.lock"
-      - "src/*"
-      - "ui/*"
+      - "**.rs"
+      - "**.slint"
       - "packages/*"
       - "hack/containerized"
       - ".github/workflows/ci.yaml"
