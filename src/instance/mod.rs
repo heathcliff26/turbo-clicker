@@ -1,6 +1,7 @@
 use std::env;
 use std::error::Error;
 use std::io::ErrorKind;
+use std::os::unix::fs::FileTypeExt;
 use std::sync::Arc;
 use tokio::net::{UnixListener, UnixStream};
 use tokio::signal;
@@ -21,20 +22,16 @@ pub struct Instance {
 impl Instance {
     /// Create and initialize a new instance.
     /// Attempts to create the socket.
-    /// If the socket already exists, it will not be created.
+    /// If a live instance already owns the socket, no listener is created and
+    /// this instance becomes secondary. A stale socket left by a crashed
+    /// instance is removed and a new listener is bound.
     /// Returns all other errors.
     ///
     /// Panics if XDG_RUNTIME_DIR is not set.
     pub fn init(name: &str) -> Result<Self, Box<dyn Error>> {
         let runtime_dir = env::var(XDG_RUNTIME_DIR).expect("XDG_RUNTIME_DIR is not set");
         let path = format!("{runtime_dir}/{name}.sock");
-        let listener = match UnixListener::bind(&path) {
-            Ok(listener) => Some(Arc::new(listener)),
-            Err(err) if err.kind() == ErrorKind::AddrInUse => None,
-            Err(e) => {
-                return Err(Box::new(e));
-            }
-        };
+        let listener = bind_or_secondary(&path)?.map(Arc::new);
 
         let instance = Self {
             path,
@@ -109,6 +106,48 @@ impl Instance {
         stream.writable().await?;
         stream.try_write(msg.as_bytes())?;
         Ok(())
+    }
+}
+
+/// Bind the socket, or return None when a live instance already listens on it.
+/// A refused probe means the socket is stale, so it is removed and rebound.
+fn bind_or_secondary(path: &str) -> std::io::Result<Option<UnixListener>> {
+    match UnixListener::bind(path) {
+        Ok(listener) => Ok(Some(listener)),
+        Err(err) if err.kind() == ErrorKind::AddrInUse => {
+            match std::os::unix::net::UnixStream::connect(path) {
+                Ok(_) => Ok(None),
+                Err(err)
+                    if err.kind() == ErrorKind::ConnectionRefused
+                        || err.kind() == ErrorKind::NotFound =>
+                {
+                    remove_stale_socket(path)?;
+                    Ok(Some(UnixListener::bind(path)?))
+                }
+                Err(err) => Err(err),
+            }
+        }
+        Err(err) => Err(err),
+    }
+}
+
+/// Remove a stale socket, leaving a non-socket file at the path untouched.
+fn remove_stale_socket(path: &str) -> std::io::Result<()> {
+    let meta = match std::fs::symlink_metadata(path) {
+        Ok(meta) => meta,
+        Err(err) if err.kind() == ErrorKind::NotFound => return Ok(()),
+        Err(err) => return Err(err),
+    };
+    if !meta.file_type().is_socket() {
+        return Err(std::io::Error::new(
+            ErrorKind::AddrInUse,
+            "socket path exists and is not a socket",
+        ));
+    }
+    match std::fs::remove_file(path) {
+        Ok(()) => Ok(()),
+        Err(err) if err.kind() == ErrorKind::NotFound => Ok(()),
+        Err(err) => Err(err),
     }
 }
 
