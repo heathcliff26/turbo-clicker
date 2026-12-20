@@ -33,10 +33,20 @@
     <color type="primary" scheme_preference="dark">#141414</color>
   </branding>
   <releases>
+    <release type="stable" version="v0.6.3" date="2026-12-20T00:00:00Z">
+      <description>
+        <p>🐛 Bug Fixes:</p>
+        <p>*(instance)* Replace a stale socket left by a crashed instance</p>
+        <p>⚙️ Miscellaneous Tasks:</p>
+        <p>*(ci)* Fix trigger to match on all files</p>
+        <p>*(ci)* Use advanced codeql setup</p>
+      </description>
+    </release>
     <release type="stable" version="v0.6.2" date="2026-12-12T00:00:00Z">
       <description>
         <p>⚙️ Miscellaneous Tasks:</p>
         <p>*(builder)* Update image rust-qt-builder to v202612110548</p>
+        <p>*(release)* Bump crate version to v0.6.2</p>
       </description>
     </release>
     <release type="stable" version="v0.6.1" date="2026-12-06T00:00:00Z">

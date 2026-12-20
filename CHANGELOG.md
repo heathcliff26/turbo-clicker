@@ -1,11 +1,23 @@
 # Changelog
 
+Version v0.6.3
+--------------------
+Released: 2026-12-20
+
+🐛 Bug Fixes:
+- *(instance)* Replace a stale socket left by a crashed instance
+
+⚙️ Miscellaneous Tasks:
+- *(ci)* Fix trigger to match on all files
+- *(ci)* Use advanced codeql setup
+
 Version v0.6.2
 --------------------
 Released: 2026-12-12
 
 ⚙️ Miscellaneous Tasks:
 - *(builder)* Update image rust-qt-builder to v202612110548
+- *(release)* Bump crate version to v0.6.2
 
 Version v0.6.1
 --------------------
